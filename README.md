@@ -4,7 +4,7 @@
 
 ## 下载与安装
 
-[Saturn 0.1 发布页与更新说明](https://github.com/wyhydy/fancyss_hnd_v8_3.5.30_wyhydy/releases/tag/saturn-0.1)
+[Saturn 0.1 发布页与更新说明](https://github.com/wyhydy/fancyss_hnd_v8_3.5.30_wyhydy/releases/tag/saturn-0.1) · [系统截图](#系统截图)
 
 | 安装位置 | 选择依据 | 下载 |
 | --- | --- | --- |
@@ -26,6 +26,16 @@
 - **启动与订阅**：为固件参数读取和页面等待增加超时处理，合并重复重载；写入订阅后核验结果，保留已停用订阅的节点。
 - **DNS 与透明代理**：检查 DNS 服务和透明代理入口，关键规则写入失败时回滚。
 - **带宽汇聚与诊断**：增加两种出口模式，支持查看已接入的协议、汇聚连接数、回退连接数和累计回退原因。
+
+## 系统截图
+
+以下截图来自 Saturn 0.1，使用演示数据，不含真实节点地址、设备信息或密钥。点击图片可查看原图。
+
+| 帐号设置 · 链路状态 | 节点管理 · 分组与延迟 |
+| :---: | :---: |
+| [![帐号设置与当前链路状态](https://github.com/user-attachments/assets/282d6e97-06de-4d90-a606-6a749c1a572d)](https://github.com/user-attachments/assets/282d6e97-06de-4d90-a606-6a749c1a572d) | [![本地节点与订阅节点分组](https://github.com/user-attachments/assets/51756821-1eec-4dcc-a2f7-fc53e5738ef1)](https://github.com/user-attachments/assets/51756821-1eec-4dcc-a2f7-fc53e5738ef1) |
+| **访问控制 · 设备出口** | **带宽汇聚 · 统一出口** |
+| [![按设备配置访问规则与专用出口](https://github.com/user-attachments/assets/f904b0e0-001e-45b5-8b93-70f7195edc21)](https://github.com/user-attachments/assets/f904b0e0-001e-45b5-8b93-70f7195edc21) | [![多线路带宽汇聚与统一出口配置](https://github.com/user-attachments/assets/5750870d-a667-4f49-b760-f6ea0cb47a5c)](https://github.com/user-attachments/assets/5750870d-a667-4f49-b760-f6ea0cb47a5c) |
 
 ## 带宽汇聚（实验功能，默认关闭）
 
