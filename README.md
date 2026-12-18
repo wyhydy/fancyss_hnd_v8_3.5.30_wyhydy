@@ -13,15 +13,18 @@
 | 统一出口 VPS | Java 8 · Spring Boot | [saturn-bond-relay-java-0.1.jar](https://github.com/wyhydy/fancyss_hnd_v8_3.5.30_wyhydy/releases/download/saturn-0.1/saturn-bond-relay-java-0.1.jar) |
 | 本地校验 | 以上三个文件的 SHA-256 | [SHA256SUMS.txt](https://github.com/wyhydy/fancyss_hnd_v8_3.5.30_wyhydy/releases/download/saturn-0.1/SHA256SUMS.txt) |
 
-请以固件支持的包型为准，优先核对现有插件的 `hnd_v8` 或 `hnd` 标识，不要只看处理器型号。仓库根目录的历史包和 GitHub 自动生成的 **Source code** 都不是 Saturn 0.1 安装包。
+请以固件支持的包型为准，优先核对现有插件的 `hnd_v8` 或 `hnd` 标识，不要只看处理器型号。GitHub 自动生成的 **Source code** 不是 Saturn 0.1 安装包。
 
-1. 备份节点、订阅和当前配置，保留可用的旧安装包。已使用统一出口的用户，先升级出口 VPS 的 Java 汇聚端，再升级路由器。
+> **已安装旧版 Saturn 0.1？** 旧包的「检查并更新」仍指向上游。请按下方步骤备份配置，下载上表对应架构的修正版，手动离线覆盖安装一次，再强制刷新插件页。版本号仍为 0.1，已部署的 0.1 Java 汇聚端无需更换。
+
+1. 备份节点、订阅和当前配置，保留可用的旧安装包。如果统一出口的 Java 汇聚端早于配套的 0.1 版，请先升级汇聚端，再升级路由器。
 2. 下载匹配的 `.tar.gz`，用 `sha256sum 文件名`（macOS：`shasum -a 256 文件名`）对照 `SHA256SUMS.txt`。校验不一致请勿安装。
 3. 在「软件中心 → 离线安装」直接上传 `.tar.gz`，不要解压。安装后强制刷新插件页，确认显示 `fancyss-Saturn(0.1)`。
 4. 先用普通模式验证节点、DNS 和网页访问，再按需设置访问控制或带宽汇聚。
 
 ## 0.1 主要变化
 
+- **更新与帮助**：「更新日志」打开[本仓库的发布记录](https://github.com/wyhydy/fancyss_hnd_v8_3.5.30_wyhydy/releases)。「检查并更新」只从这里获取更新的 Saturn 正式版，匹配当前架构并校验 SHA-256 后再安装。「插件帮助」提供 Saturn 0.1 使用说明和[问题反馈](https://github.com/wyhydy/fancyss_hnd_v8_3.5.30_wyhydy/issues)入口。
 - **页面与访问控制**：优化窄屏布局、代理启停和连接状态展示；支持按设备选出口、添加时检查重复 IP，并显示可用内存和专用出口的内存预估。
 - **启动与订阅**：为固件参数读取和页面等待增加超时处理，合并重复重载；写入订阅后核验结果，保留已停用订阅的节点。
 - **DNS 与透明代理**：检查 DNS 服务和透明代理入口，关键规则写入失败时回滚。
@@ -88,4 +91,4 @@ java -jar saturn-bond-relay-java-0.1.jar relay -config "$PWD/relay.json"
 
 ## 验证范围
 
-两种架构安装包均已通过本地脚本和浏览器检查。发布的混淆版 Java 汇聚端已通过 Java 8 启动、SB02 握手、2 路和 20 路互通、500 条应用连接复用与重连测试。**HND / ARMv7 新包尚未经过实机安装验证。**
+两种架构安装包均已通过本地脚本和浏览器检查。发布的混淆版 Java 汇聚端已通过 Java 8 启动、SB02 握手、2 路和 20 路互通、500 条应用连接复用与重连测试。**本次 HND V8 和 HND 修正版均未做实机覆盖安装测试。**
