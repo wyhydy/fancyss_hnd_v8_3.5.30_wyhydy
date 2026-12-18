@@ -1,58 +1,81 @@
-# fancyss HND V8 3.5.30.modify:wyhydy.0.x 升级说明
+# fancyss-Saturn 0.1
 
-## 发布信息
+基于 fancyss 3.5.30 的 HND V8 / HND 全协议版，适用于支持相应软件中心的华硕路由器固件。**普通使用只需一个路由器安装包。** 只有启用「统一出口」时，才需要在出口 VPS 上部署 Java 汇聚端。
 
-- 插件显示版本：`3.5.30.modify:wyhydy.0.x`
-- 安装包：`fancyss_hnd_v8_wyhydy_0.x.tar.gz`
-- 适用平台：HND V8 / ARMv8
+## 下载与安装
 
+[Saturn 0.1 发布页与更新说明](https://github.com/wyhydy/fancyss_hnd_v8_3.5.30_wyhydy/releases/tag/saturn-0.1)
 
-本版本为基于 fancyss 3.5.30 的累计修改版，包含以下改进。
+| 安装位置 | 选择依据 | 下载 |
+| --- | --- | --- |
+| 路由器 · HND V8 | ARMv8 / `aarch64`，固件包型 `hnd_v8` | [fancyss_hnd_v8_Saturn.0.1_full-acl.tar.gz](https://github.com/wyhydy/fancyss_hnd_v8_3.5.30_wyhydy/releases/download/saturn-0.1/fancyss_hnd_v8_Saturn.0.1_full-acl.tar.gz) |
+| 路由器 · HND | ARMv7 / `armv7l`，固件包型 `hnd` | [fancyss_hnd_Saturn.0.1_full-acl.tar.gz](https://github.com/wyhydy/fancyss_hnd_v8_3.5.30_wyhydy/releases/download/saturn-0.1/fancyss_hnd_Saturn.0.1_full-acl.tar.gz) |
+| 统一出口 VPS | Java 8 · Spring Boot，已做字节码混淆 | [saturn-bond-relay-java-0.1.jar](https://github.com/wyhydy/fancyss_hnd_v8_3.5.30_wyhydy/releases/download/saturn-0.1/saturn-bond-relay-java-0.1.jar) |
+| 本地校验 | 以上三个文件的 SHA-256 | [SHA256SUMS.txt](https://github.com/wyhydy/fancyss_hnd_v8_3.5.30_wyhydy/releases/download/saturn-0.1/SHA256SUMS.txt) |
 
-## 1. AnyTLS 后端与启动稳定性
+请以固件支持的包型为准，优先核对现有插件的 `hnd_v8` 或 `hnd` 标识，不要只看处理器型号。仓库根目录的历史包和 GitHub 自动生成的 **Source code** 都不是 Saturn 0.1 安装包。
 
-- AnyTLS 后端使用 `anytls-go anytls/0.0.13 fancyss-compat`。
-- 为兼容现有 HND V8 安装结构，部署包及路由器中的二进制文件名仍为 `/koolshare/bin/anytls-zig`；
-- 新增专用的 `run_bg_detached()` 启动函数，仅用于 AnyTLS 模式下的 `anytls-zig` 和 `ipt2socks` 两个长期进程。
-- 使用 `nohup` 并将标准输入连接到 `/dev/null`，防止通过 SSH 执行插件启动或重启后，关闭 SSH 导致两个进程收到终端挂断信号并退出。
-- 通用 `run_bg()` 保持原逻辑，不改变其他代理核心和短任务的进程生命周期。
-- 本修改不会增加 worker 数量，也不会创建守护循环；只改变两个既有进程对终端挂断信号的处理，因此不会因 `nohup` 本身增加持续内存占用或引入新的 OOM 机制。
+1. 备份节点、订阅和当前配置，保留可用的旧安装包。已使用统一出口的用户，先升级出口 VPS 的 Java 汇聚端，再升级路由器。
+2. 下载匹配的 `.tar.gz`，用 `sha256sum 文件名`（macOS：`shasum -a 256 文件名`）对照 `SHA256SUMS.txt`。校验不一致请勿安装。
+3. 在「软件中心 → 离线安装」直接上传 `.tar.gz`，不要解压。安装后强制刷新插件页，确认显示 `fancyss-Saturn(0.1)`。
+4. 先用普通模式验证节点、DNS 和网页访问，再按需设置访问控制或带宽汇聚。
 
-## 2. SmartDNS 启动顺序修复
+## 0.1 主要变化
 
-- 修复机场专属 DNS 运行文件在域名刷新清理后没有及时重建的问题。
-- 在生成 SmartDNS 运行配置前，重新生成机场 DNS 上游主机的直连 bootstrap 文件。
-- 避免 DoH/上游 DNS 域名错误进入代理默认组，形成“DNS 解析依赖 AnyTLS、AnyTLS 启动又依赖 DNS”的循环。
-- 解决订阅成功但节点域名无法解析、所有节点表现为不可用的问题。
+- **页面与访问控制**：优化窄屏布局、代理启停和连接状态展示；支持按设备选出口、添加时检查重复 IP，并显示可用内存和专用出口的内存预估。
+- **启动与订阅**：为固件参数读取和页面等待增加超时处理，合并重复重载；写入订阅后核验结果，保留已停用订阅的节点。
+- **DNS 与透明代理**：检查 DNS 服务和透明代理入口，关键规则写入失败时回滚。
+- **带宽汇聚与诊断**：增加两种出口模式，支持查看已接入的协议、汇聚连接数、回退连接数和累计回退原因。
 
-## 3. 订阅配置状态修复
+## 带宽汇聚（实验功能，默认关闭）
 
-- 当订阅配置尚无 DBus 状态记录时，以空 JSON 对象 `{}` 初始化状态。
-- 修复计划任务实际执行后，页面中的“最近结果”和“上次成功”仍显示“尚未同步”的问题。
-- 保留失败任务的现有节点，不因单次订阅下载失败清理本地订阅来源。
+在「探索功能 → 带宽汇聚」添加 2–20 条不同的 AnyTLS 线路。使用不同的公网 IPv4 节点，并开启证书校验。只有局域网内**跟随主节点**的 IPv4 TCP 代理流量参与汇聚；设备专用出口、DNS、IPv6 和 UDP 保持原设置。
 
-## 4. 规则源和规则更新流程
+| 模式 | 连接怎样分配 | 是否部署 Java |
+| --- | --- | --- |
+| 使用各线路出口 | 按新连接轮流分配线路，出口 IP 可能不同。单条连接不会拆分。并发上限 1–128，默认 32。 | 不需要 |
+| 使用统一出口 | 同一条 TCP 连接的上、下行数据可以经多条线路传输，在所选 VPS 重组后从一个 IP 出口访问。SB02 共享隧道的应用连接上限为 1–500，首次默认 500。 | 只在统一出口 VPS 部署 |
 
-- 传统规则源改为 qxzg/Actions：
-  `https://raw.githubusercontent.com/qxzg/Actions/3.0/fancyss_rules_ng`
-- 只修改 `ss_rule_update.sh` 的 `URL_MAIN`；插件自身升级地址保持为：
-  `https://raw.githubusercontent.com/hq450/fancyss/3.0/packages`
-- 规则下载在本地 SOCKS5 出口健康时优先使用代理访问 GitHub Raw，并保留直连 `curl` 和 `wget` 兜底。
-- 每个规则文件下载后进行 MD5 校验；任意更新项失败时恢复整批旧规则，防止应用不完整规则集。
-- 更新前创建临时备份，更新后执行本地状态和代理出口健康检查；异常时自动回滚。
-- 使用规则热加载，保持代理核心 PID 和已有连接不变。
-- 热加载不再调用 `restart_dnsmasq`，避免部分梅林固件触发 `nat-start`、短暂删除 `SHADOWSOCKS` 链后造成持续断流。
+500 指可复用隧道的应用连接数，不是 500 条物理隧道。多条线路共用瓶颈或延迟差异较大时，速度不一定提高。
 
-## 5. 页面样式
+## 在统一出口 VPS 上部署 Java 汇聚端
 
-- ROG 皮肤下 `.ss_btn` 宽度调整为 `18%`，缩小“科学上网开关”和“插件运行状态”左侧列宽。
-- 调整“更新日志、插件帮助、分流检测、详细状态”四个按钮的布局，使其保持正常尺寸并右对齐，不遮挡版本信息。
-- 插件页面显示完整版本：`3.5.30.modify:wyhydy.0.x`。
+以下步骤只在选为统一出口的 Linux VPS 上执行。保留现有 AnyTLS 服务，其他线路不需要再装 Java。汇聚端使用非阻塞 I/O，支持 SB01 / SB02。
 
+### 1. 准备程序和密钥
 
-## 升级建议
+用普通服务账号在专用目录中放置上表的 JAR，运行 `java -version` 确认有 Java 8。升级时先停掉旧实例，保留原 `relay.json` 和密钥，避免两个进程争用同一端口。
 
-1. 在路由器页面中备份现有节点和插件配置。
-2. 上传并覆盖安装 `fancyss_hnd_v8_wyhydy.tar.gz`。
-3. 安装完成后启动插件，确认页面显示版本 `3.5.30.modify:wyhydy.0.x`。
-4. 检查 AnyTLS 节点可用、国外连接正常，并执行一次规则更新验证 qxzg 规则源。
+在路由器上选择「使用统一出口」，指定出口节点及汇聚端端口（默认 `24456`），点击「生成密钥」。也可用 `openssl rand -hex 32` 生成 64 位十六进制密钥。两端必须使用同一把密钥；它用于验证汇聚连接，不是 AnyTLS 密码。不要公开密钥或把配置文件提交到仓库。
+
+### 2. 配置和启动
+
+在 JAR 同目录新建 `relay.json`，将示例中的占位文字替换为真实密钥：
+
+```json
+{
+  "listen": "127.0.0.1:24456",
+  "key": "替换为两端一致的64位十六进制密钥"
+}
+```
+
+保持监听 `127.0.0.1`，确保出口机上的 AnyTLS 服务能访问这个本地端口，**不要把汇聚端口开放到公网**。此端口不是 AnyTLS 对外服务端口。配置必须是运行账号可读取的普通文件，不能是符号链接。
+
+```sh
+chmod 600 relay.json
+java -jar saturn-bond-relay-java-0.1.jar relay -config "$PWD/relay.json"
+```
+
+看到 `Saturn relay listening on 127.0.0.1:24456` 表示已在本机监听。上面是前台验证命令；长期运行可由 systemd 托管同一命令，使用绝对路径，确保只运行一个实例。
+
+### 3. 接入与排查
+
+回到路由器，核对线路、出口节点、端口及密钥，勾选「启用聚合」并「保存并应用」。刷新状态，确认已接入且协议为 SB02，再用跟随主节点的设备打开新网页，检查汇聚连接数。
+
+- **启动提示无法读取配置**：检查文件路径、运行账号、文件类型和 `600` 权限。
+- **未接入或持续回退**：核对两端密钥、端口和本地监听；按时间对照路由器的回退原因与 Java 端的握手、目标建连、断开日志。
+- **出口 IP 变化或页面中断**：共享隧道中任一条断开，都可能中断该组已有连接。重连期间，新连接可能回退到原主节点。需要恢复普通模式时，取消「启用聚合」并保存应用。
+
+## 验证范围
+
+两种架构安装包均已通过本地脚本和浏览器检查。发布的混淆版 Java 汇聚端已通过 Java 8 启动、SB02 握手、2 路和 20 路互通、500 条应用连接复用与重连测试。**HND / ARMv7 新包尚未经过实机安装验证。**
