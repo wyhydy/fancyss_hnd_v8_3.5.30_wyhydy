@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | 路由器 · HND V8 | ARMv8 / `aarch64`，固件包型 `hnd_v8` | [fancyss_hnd_v8_Saturn.0.1_full-acl.tar.gz](https://github.com/wyhydy/fancyss_hnd_v8_3.5.30_wyhydy/releases/download/saturn-0.1/fancyss_hnd_v8_Saturn.0.1_full-acl.tar.gz) |
 | 路由器 · HND | ARMv7 / `armv7l`，固件包型 `hnd` | [fancyss_hnd_Saturn.0.1_full-acl.tar.gz](https://github.com/wyhydy/fancyss_hnd_v8_3.5.30_wyhydy/releases/download/saturn-0.1/fancyss_hnd_Saturn.0.1_full-acl.tar.gz) |
-| 统一出口 VPS | Java 8 · Spring Boot，已做字节码混淆 | [saturn-bond-relay-java-0.1.jar](https://github.com/wyhydy/fancyss_hnd_v8_3.5.30_wyhydy/releases/download/saturn-0.1/saturn-bond-relay-java-0.1.jar) |
+| 统一出口 VPS | Java 8 · Spring Boot | [saturn-bond-relay-java-0.1.jar](https://github.com/wyhydy/fancyss_hnd_v8_3.5.30_wyhydy/releases/download/saturn-0.1/saturn-bond-relay-java-0.1.jar) |
 | 本地校验 | 以上三个文件的 SHA-256 | [SHA256SUMS.txt](https://github.com/wyhydy/fancyss_hnd_v8_3.5.30_wyhydy/releases/download/saturn-0.1/SHA256SUMS.txt) |
 
 请以固件支持的包型为准，优先核对现有插件的 `hnd_v8` 或 `hnd` 标识，不要只看处理器型号。仓库根目录的历史包和 GitHub 自动生成的 **Source code** 都不是 Saturn 0.1 安装包。
