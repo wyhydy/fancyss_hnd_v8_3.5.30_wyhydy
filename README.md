@@ -1,38 +1,49 @@
-# fancyss-Saturn 0.1
+# fancyss-Saturn 0.2
 
-基于 fancyss 3.5.30 的 HND V8 / HND 全协议版，适用于支持相应软件中心的华硕路由器固件。**普通使用只需一个路由器安装包。** 只有启用「统一出口」时，才需要在出口 VPS 上部署 Java 汇聚端。
+基于 fancyss 3.5.30 的 HND V8 / HND 全协议版，适用于带软件中心的兼容华硕路由器固件。支持 AnyTLS、按设备选择出口和实验性多线路 TCP 带宽汇聚。
+
+[下载与安装](#下载与安装) · [0.2 发布说明](https://github.com/wyhydy/fancyss_hnd_v8_3.5.30_wyhydy/releases/tag/saturn-0.2) · [系统截图](#系统截图) · [Java 汇聚端部署](#在统一出口-vps-上部署-java-汇聚端) · [历史版本](https://github.com/wyhydy/fancyss_hnd_v8_3.5.30_wyhydy/releases) · [问题反馈](https://github.com/wyhydy/fancyss_hnd_v8_3.5.30_wyhydy/issues)
+
+## 从 0.1 升级
+
+先备份节点、订阅和配置，保留可用的旧安装包。升级期间代理可能短暂中断。**已部署 Java 汇聚端 0.1 的用户无需更换 JAR 或重新生成密钥。**
+
+打开插件的「更新日志」，看它指向哪个仓库：
+
+- **指向本仓库（0.1 更新源修正版）**：点击「检查并更新」或「升级到 0.2」。插件会从本仓库下载同架构的正式版，核对 SHA-256、包型和版本后安装。
+- **指向其他仓库（早期 0.1）**：按下方说明离线覆盖安装 0.2 一次，后续即可在线升级。无需先装 0.1 修正版。
 
 ## 下载与安装
 
-[Saturn 0.1 发布页与更新说明](https://github.com/wyhydy/fancyss_hnd_v8_3.5.30_wyhydy/releases/tag/saturn-0.1) · [系统截图](#系统截图)
+普通使用只需下载**一个路由器安装包**。优先核对现有插件或固件的 `hnd_v8` / `hnd` 标识，不要只看处理器型号。GitHub 自动生成的 **Source code** 不是插件安装包。
 
 | 安装位置 | 选择依据 | 下载 |
 | --- | --- | --- |
-| 路由器 · HND V8 | ARMv8 / `aarch64`，固件包型 `hnd_v8` | [fancyss_hnd_v8_Saturn.0.1_full-acl.tar.gz](https://github.com/wyhydy/fancyss_hnd_v8_3.5.30_wyhydy/releases/download/saturn-0.1/fancyss_hnd_v8_Saturn.0.1_full-acl.tar.gz) |
-| 路由器 · HND | ARMv7 / `armv7l`，固件包型 `hnd` | [fancyss_hnd_Saturn.0.1_full-acl.tar.gz](https://github.com/wyhydy/fancyss_hnd_v8_3.5.30_wyhydy/releases/download/saturn-0.1/fancyss_hnd_Saturn.0.1_full-acl.tar.gz) |
-| 统一出口 VPS | Java 8 · Spring Boot | [saturn-bond-relay-java-0.1.jar](https://github.com/wyhydy/fancyss_hnd_v8_3.5.30_wyhydy/releases/download/saturn-0.1/saturn-bond-relay-java-0.1.jar) |
-| 本地校验 | 以上三个文件的 SHA-256 | [SHA256SUMS.txt](https://github.com/wyhydy/fancyss_hnd_v8_3.5.30_wyhydy/releases/download/saturn-0.1/SHA256SUMS.txt) |
+| 路由器 · HND V8 | ARMv8 / `aarch64`，固件包型 `hnd_v8` | [fancyss_hnd_v8_Saturn.0.2_full-acl.tar.gz](https://github.com/wyhydy/fancyss_hnd_v8_3.5.30_wyhydy/releases/download/saturn-0.2/fancyss_hnd_v8_Saturn.0.2_full-acl.tar.gz) |
+| 路由器 · HND | ARMv7 / `armv7l`，固件包型 `hnd` | [fancyss_hnd_Saturn.0.2_full-acl.tar.gz](https://github.com/wyhydy/fancyss_hnd_v8_3.5.30_wyhydy/releases/download/saturn-0.2/fancyss_hnd_Saturn.0.2_full-acl.tar.gz) |
+| 统一出口 VPS（可选） | Java 8 · Spring Boot，沿用 0.1 | [saturn-bond-relay-java-0.1.jar](https://github.com/wyhydy/fancyss_hnd_v8_3.5.30_wyhydy/releases/download/saturn-0.2/saturn-bond-relay-java-0.1.jar) |
+| 本地校验 | 以上三个文件的 SHA-256 | [SHA256SUMS.txt](https://github.com/wyhydy/fancyss_hnd_v8_3.5.30_wyhydy/releases/download/saturn-0.2/SHA256SUMS.txt) |
 
-请以固件支持的包型为准，优先核对现有插件的 `hnd_v8` 或 `hnd` 标识，不要只看处理器型号。GitHub 自动生成的 **Source code** 不是 Saturn 0.1 安装包。
+1. 首次安装或离线升级时，下载对应的 `.tar.gz` 和 `SHA256SUMS.txt`。运行 `sha256sum 文件名`（macOS：`shasum -a 256 文件名`）核对摘要，不一致请勿安装。
+2. 在「软件中心 → 离线安装」直接上传 `.tar.gz`，**不要解压**。
+3. 在线或离线安装完成后，强制刷新插件页，确认标题显示 `fancyss-Saturn(0.2)`。底层版本仍为 fancyss 3.5.30。先验证普通模式下的节点、DNS 和网页访问，再按需启用带宽汇聚。
 
-> **已安装旧版 Saturn 0.1？** 旧包的「检查并更新」仍指向上游。请按下方步骤备份配置，下载上表对应架构的修正版，手动离线覆盖安装一次，再强制刷新插件页。版本号仍为 0.1，已部署的 0.1 Java 汇聚端无需更换。
+## 0.2 更新内容
 
-1. 备份节点、订阅和当前配置，保留可用的旧安装包。如果统一出口的 Java 汇聚端早于配套的 0.1 版，请先升级汇聚端，再升级路由器。
-2. 下载匹配的 `.tar.gz`，用 `sha256sum 文件名`（macOS：`shasum -a 256 文件名`）对照 `SHA256SUMS.txt`。校验不一致请勿安装。
-3. 在「软件中心 → 离线安装」直接上传 `.tar.gz`，不要解压。安装后强制刷新插件页，确认显示 `fancyss-Saturn(0.1)`。
-4. 先用普通模式验证节点、DNS 和网页访问，再按需设置访问控制或带宽汇聚。
+- **链路检测**：减少重复读取配置，未收到结果时自动重试。可在「账号设置」点击「重新检测」；若管理会话失效，页面会提示刷新或重新登录。
+- **汇聚状态**：单独显示汇聚是否接入、当前有多少条连接回退到原代理。国内、国外延迟反映主节点的检测结果，不能据此判断汇聚是否提速。
+- **统一出口保护（SB02）**：分别检测每条共享隧道。启用回退后，如果隧道持续响应迟缓，或新连接等待汇聚端确认超过 2 秒，新连接可暂走原主节点，出口 IP 可能变化。隧道恢复后，新连接自动回到汇聚；已建立的连接不会迁移或重放。
 
-## 0.1 主要变化
+## 主要功能
 
-- **更新与帮助**：「更新日志」打开[本仓库的发布记录](https://github.com/wyhydy/fancyss_hnd_v8_3.5.30_wyhydy/releases)。「检查并更新」只从这里获取更新的 Saturn 正式版，匹配当前架构并校验 SHA-256 后再安装。「插件帮助」提供 Saturn 0.1 使用说明和[问题反馈](https://github.com/wyhydy/fancyss_hnd_v8_3.5.30_wyhydy/issues)入口。
-- **页面与访问控制**：优化窄屏布局、代理启停和连接状态展示；支持按设备选出口、添加时检查重复 IP，并显示可用内存和专用出口的内存预估。
-- **启动与订阅**：为固件参数读取和页面等待增加超时处理，合并重复重载；写入订阅后核验结果，保留已停用订阅的节点。
-- **DNS 与透明代理**：检查 DNS 服务和透明代理入口，关键规则写入失败时回滚。
-- **带宽汇聚与诊断**：增加两种出口模式，支持查看已接入的协议、汇聚连接数、回退连接数和累计回退原因。
+- **节点与订阅**：分组管理本地和订阅节点，订阅写入后核验结果，保留已停用订阅的节点。
+- **访问控制**：可让设备跟随主节点或使用专用出口，添加时检查重复 IP，并显示可用内存和专用出口的内存预估。
+- **DNS 与透明代理**：启动时检查 DNS 服务和透明代理入口，关键规则写入失败时回滚。
+- **带宽汇聚**：可按连接分配出口，也可通过统一出口重组同一条 TCP 连接。支持查看汇聚连接数、回退连接数和累计回退原因。
 
 ## 系统截图
 
-以下截图来自 Saturn 0.1，使用演示数据，不含真实节点地址、设备信息或密钥。点击图片可查看原图。
+以下为 Saturn 0.1 的脱敏演示截图，点击可查看原图。0.2 新增的「重新检测」按钮和汇聚状态以实际界面为准。
 
 | 帐号设置 · 链路状态 | 节点管理 · 分组与延迟 |
 | :---: | :---: |
@@ -53,7 +64,7 @@
 
 ## 在统一出口 VPS 上部署 Java 汇聚端
 
-以下步骤只在选为统一出口的 Linux VPS 上执行。保留现有 AnyTLS 服务，其他线路不需要再装 Java。汇聚端使用非阻塞 I/O，支持 SB01 / SB02。
+Saturn 0.2 配套使用 Java 汇聚端 0.1。如果现有汇聚端早于配套的 0.1 版，请先升级汇聚端，再升级路由器。以下步骤只在选为统一出口的 Linux VPS 上执行。保留现有 AnyTLS 服务，其他线路不需要再装 Java。汇聚端使用非阻塞 I/O，支持 SB01 / SB02。
 
 ### 1. 准备程序和密钥
 
@@ -91,4 +102,6 @@ java -jar saturn-bond-relay-java-0.1.jar relay -config "$PWD/relay.json"
 
 ## 验证范围
 
-两种架构安装包均已通过本地脚本和浏览器检查。发布的混淆版 Java 汇聚端已通过 Java 8 启动、SB02 握手、2 路和 20 路互通、500 条应用连接复用与重连测试。**本次 HND V8 和 HND 修正版均未做实机覆盖安装测试。**
+HND V8 与 HND 两种安装包均通过了本地脚本和浏览器检查。使用 0.1 更新源修正版的更新器，已分别从 GitHub 实际下载对应的 0.2 包，并通过 SHA-256、架构和版本校验。测试止于执行安装脚本前，**未在路由器上实机覆盖安装**。
+
+沿用的 Java 汇聚端 0.1 混淆版已通过 Java 8 启动、SB02 握手、2 路和 20 路互通、500 条应用连接复用与重连测试。
